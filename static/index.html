@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Challenge Lab</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔒 XSS Challenge Lab</h1>
+            <p>Learn Cross-Site Scripting (XSS) vulnerabilities through interactive challenges</p>
+        </header>
+
+        <nav class="nav">
+            <button class="nav-btn active" data-level="intro">Introduction</button>
+            <button class="nav-btn" data-level="easy">Easy Challenge</button>
+            <button class="nav-btn" data-level="medium">Medium Challenge</button>
+        </nav>
+
+        <main class="main">
+            <!-- Introduction Section -->
+            <section id="intro" class="challenge-section active">
+                <div class="intro-content">
+                    <h2>Welcome to XSS Challenge Lab</h2>
+                    <div class="info-card">
+                        <h3>What is Cross-Site Scripting (XSS)?</h3>
+                        <p>Cross-Site Scripting (XSS) is a security vulnerability that allows attackers to inject malicious scripts into web pages viewed by other users. These scripts can steal sensitive information, manipulate page content, or perform actions on behalf of the user.</p>
+                        
+                        <h4>Types of XSS:</h4>
+                        <ul>
+                            <li><strong>Reflected XSS:</strong> The malicious script is reflected off the web server, such as in an error message or search result.</li>
+                            <li><strong>Stored XSS:</strong> The malicious script is stored on the server (in a database, comment field, etc.) and executed when other users view the content.</li>
+                            <li><strong>DOM-based XSS:</strong> The vulnerability exists in client-side code rather than server-side code.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="challenge-overview">
+                        <h3>Challenge Overview</h3>
+                        <div class="challenge-cards">
+                            <div class="challenge-card">
+                                <h4>🟢 Easy Challenge</h4>
+                                <p>Learn about reflected XSS with a simple vulnerable input field.</p>
+                            </div>
+                            <div class="challenge-card">
+                                <h4>🟡 Medium Challenge</h4>
+                                <p>Bypass basic filtering to execute stored XSS attacks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Easy Challenge Section -->
+            <section id="easy" class="challenge-section">
+                <div class="challenge-header">
+                    <h2>🟢 Easy Challenge - Reflected XSS</h2>
+                    <p>Try to execute a JavaScript alert by injecting a script into the input field below.</p>
+                </div>
+                
+                <div class="challenge-content">
+                    <div class="input-section">
+                        <label for="easy-input">Enter your name:</label>
+                        <input type="text" id="easy-input" placeholder="Enter your name here...">
+                        <button id="easy-submit">Submit</button>
+                    </div>
+                    
+                    <div class="output-section">
+                        <h3>Output:</h3>
+                        <div id="easy-output" class="output-box"></div>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <div id="easy-feedback" class="feedback-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medium Challenge Section -->
+            <section id="medium" class="challenge-section">
+                <div class="challenge-header">
+                    <h2>🟡 Medium Challenge - Stored XSS with Filtering</h2>
+                    <p>The application filters out &lt;script&gt; tags. Try to bypass this filter and execute JavaScript.</p>
+                </div>
+                
+                <div class="challenge-content">
+                    <div class="input-section">
+                        <label for="medium-input">Leave a comment:</label>
+                        <textarea id="medium-input" placeholder="Enter your comment here..." rows="3"></textarea>
+                        <button id="medium-submit">Post Comment</button>
+                        <button id="clear-comments" class="secondary-btn">Clear All Comments</button>
+                    </div>
+                    
+                    <div class="comments-section">
+                        <h3>Comments:</h3>
+                        <div id="medium-comments" class="comments-box"></div>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <div id="medium-feedback" class="feedback-box"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

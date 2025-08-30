@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  xss-challenge:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile.azure
+    image: xss-challenge:latest
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=main.py
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      # For Azure, consider using Azure Files or managed disk
+      - azure-database:/app/database
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+volumes:
+  azure-database:
+    driver: local
